@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <title>RuangKita — Inventaris Kelas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#ringkasan" aria-label="RuangKita, halaman ringkasan">
+          <span class="brand-mark">R<span>+</span>
+</span>
+          <span class="brand-copy">ruang<span>kita</span>
+<small>CLASSROOM MANAGER</small>
+</span>
+        </a>
+
+        <div class="side-label">MENU UTAMA</div>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <button class="nav-link active" data-slide="ringkasan">
+<span class="nav-icon">⌂</span>Ringkasan</button>
+          <button class="nav-link" data-slide="barang">
+<span class="nav-icon">▤</span>Daftar barang<span class="nav-count" id="navItemCount">0</span>
+</button>
+          <button class="nav-link" data-slide="peminjaman">
+<span class="nav-icon">⇄</span>Peminjaman<span class="nav-dot">
+</span>
+</button>
+          <button class="nav-link" data-slide="perawatan">
+<span class="nav-icon">✳</span>Perawatan</button>
+          <button class="nav-link" type="button" data-open-creator>
+<span class="nav-icon">ⓘ</span>Profil Pembuat</button>
+        </nav>
+
+        <div class="sidebar-note">
+          <div class="note-icon">✦</div>
+          <strong>Ruang kelas rapi,<br />belajar lebih nyaman.</strong>
+          <span>Catat barang dan kondisinya di sini.</span>
+          <span class="note-decoration">✳</span>
+        </div>
+        <div class="profile">
+          <div class="avatar">AK</div>
+          <div>
+<strong>Admin Kelas</strong>
+<span>Pengelola inventaris</span>
+</div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">
+<span>RuangKita</span>
+<span class="crumb-separator">/</span>
+<strong id="currentPageLabel">Ringkasan</strong>
+</div>
+          <div class="topbar-right">
+<span class="today-label" id="todayLabel">
+</span>
+<span class="top-avatar">AK</span>
+</div>
+        </header>
+
+        <section class="slide active" id="slide-ringkasan" aria-labelledby="welcomeTitle">
+          <div class="welcome-row">
+            <div>
+<div class="eyebrow">
+<span class="eyebrow-dot">
+</span>INVENTARIS KELAS</div>
+<h1 id="welcomeTitle">Ringkasan inventaris kelas</h1>
+<p class="page-intro">Lihat barang, peminjaman, dan kondisi kelas dalam satu halaman.</p>
+</div>
+            <div class="welcome-actions">
+              <button class="button button-primary" data-open-add>
+                <span class="button-plus">＋</span> Tambah barang
+              </button>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card card-total">
+<div class="summary-top">
+<span>Total jenis barang</span>
+<span class="metric-icon icon-violet">▤</span>
+</div>
+<div class="metric-value" id="totalTypes">0</div>
+<div class="metric-foot">
+<span class="metric-badge">Inventaris</span> jenis barang tercatat</div>
+<span class="card-orb">
+</span>
+</article>
+            <article class="summary-card">
+<div class="summary-top">
+<span>Unit tersedia</span>
+<span class="metric-icon icon-green">✓</span>
+</div>
+<div class="metric-value" id="availableUnits">0</div>
+<div class="metric-foot">
+<span class="status-dot green-dot">
+</span>Siap digunakan di kelas</div>
+</article>
+            <article class="summary-card">
+<div class="summary-top">
+<span>Sedang dipinjam</span>
+<span class="metric-icon icon-orange">⇄</span>
+</div>
+<div class="metric-value" id="loanUnits">0</div>
+<div class="metric-foot">
+<span class="metric-badge badge-orange" id="activeLoanBadge">0 aktif</span> peminjaman</div>
+</article>
+            <article class="summary-card">
+<div class="summary-top">
+<span>Perlu perhatian</span>
+<span class="metric-icon icon-pink">✳</span>
+</div>
+<div class="metric-value" id="attentionCount">0</div>
+<div class="metric-foot">
+<span class="status-dot pink-dot">
+</span>Barang perlu diperiksa</div>
+</article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel inventory-panel">
+<div class="panel-heading">
+<div>
+<h2>Barang di kelas</h2>
+<p>Ringkasan inventaris yang tersedia</p>
+</div>
+<button class="text-link" data-go-slide="barang">Lihat semua <span>→</span>
+</button>
+</div>
+<div class="category-list" id="categorySummary">
+</div>
+</section>
+            <section class="panel class-data-panel">
+<div class="panel-heading">
+<div>
+<h2>Data kelas</h2>
+<p>Pilih kelas dan isi lokasi kelas</p>
+</div>
+<span class="form-icon">⌂</span>
+</div>
+<form id="classInfoForm" class="stacked-form">
+<label>Nama kelas<select id="classGroupSelect" class="class-selector" aria-label="Pilih kelas">
+<option>Animasi 1</option>
+<option>Animasi 2</option>
+<option>Animasi 3</option>
+<option>Animasi 4</option>
+<option>PPLG 1</option>
+<option>PPLG 2</option>
+<option>PPLG 3</option>
+<option>DKV 1</option>
+<option>DKV 2</option>
+<option>DKV 3</option>
+<option>DKV 4</option>
+<option>DKV 5</option>
+<option>DKV 6</option>
+<option>DKV 7</option>
+<option>DKV 8</option>
+<option>DKV 9</option>
+</select>
+</label>
+<label>Gedung / ruang kelas<input id="defaultClassroom" type="text" placeholder="Contoh: N 2.2" maxlength="60" />
+</label>
+<button class="button button-primary form-submit" type="submit">Simpan data kelas <span>→</span>
+</button>
+</form>
+</section>
+          </div>
+          <div class="tip-banner">
+<div class="tip-sparkle">✦</div>
+<div>
+<strong>Pengingat</strong>
+<p>Catat barang yang dipinjam agar jumlah persediaan tetap akurat.</p>
+</div>
+<button data-go-slide="peminjaman">Buat peminjaman <span>→</span>
+</button>
+<span class="tip-art">✳</span>
+</div>
+        </section>
+
+        <section class="slide" id="slide-barang" aria-labelledby="barangTitle">
+          <div class="page-heading">
+<div>
+<div class="eyebrow">
+<span class="eyebrow-dot">
+</span>DATA INVENTARIS</div>
+<h1 id="barangTitle">Daftar barang</h1>
+<p class="page-intro">Kelola semua perlengkapan yang ada di kelas.</p>
+</div>
+<button class="button button-primary" data-open-add>
+<span class="button-plus">＋</span> Tambah barang</button>
+</div>
+          <div class="panel table-panel">
+<div class="table-toolbar">
+<div>
+<h2>Semua barang <span class="table-count" id="tableItemCount">0</span>
+</h2>
+<p>Informasi dan kondisi barang kelas</p>
+</div>
+<div class="table-filters">
+<label class="search-box">
+<span>⌕</span>
+<input id="itemSearch" type="search" placeholder="Cari barang..." aria-label="Cari barang" />
+</label>
+<select id="categoryFilter" aria-label="Filter kategori">
+<option value="all">Semua kategori</option>
+</select>
+</div>
+</div>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>NAMA BARANG</th>
+<th>KATEGORI</th>
+<th>LOKASI</th>
+<th>TERSEDIA</th>
+<th>KONDISI</th>
+</tr>
+</thead>
+<tbody id="itemsTableBody">
+</tbody>
+</table>
+<div class="empty-state hidden" id="itemsEmpty">Barang tidak ditemukan. Coba ubah kata kunci pencarian.</div>
+</div>
+</div>
+          <div class="bottom-hint">
+<span>✦</span> Data inventaris tersimpan otomatis di perangkat ini.</div>
+        </section>
+
+        <section class="slide" id="slide-peminjaman" aria-labelledby="peminjamanTitle">
+          <div class="page-heading">
+<div>
+<div class="eyebrow">
+<span class="eyebrow-dot">
+</span>PEMAKAIAN BARANG</div>
+<h1 id="peminjamanTitle">Peminjaman</h1>
+<p class="page-intro">Catat barang yang dipinjam dan pantau pengembaliannya.</p>
+</div>
+</div>
+          <div class="loan-layout">
+<section class="panel loan-form-panel">
+<div class="panel-heading">
+<div>
+<h2>Buat peminjaman</h2>
+<p>Isi detail peminjam dan barang</p>
+</div>
+<span class="form-icon">⇄</span>
+</div>
+<form id="loanForm" class="stacked-form">
+<label>Nama peminjam<input id="borrowerName" type="text" placeholder="Contoh: Diva Ariesta S." required maxlength="50" />
+</label>
+<label>Gedung / ruang kelas<input id="loanClassroom" type="text" placeholder="Contoh: N 2.2" required maxlength="60" />
+</label>
+<label>Barang<select id="loanItemSelect" required>
+</select>
+</label>
+<div class="form-row">
+<label>Jumlah<input id="loanQuantity" type="number" min="1" value="1" required />
+</label>
+<label>Tanggal kembali<input id="returnDate" type="date" required />
+</label>
+</div>
+<button class="button button-primary form-submit" type="submit">Catat peminjaman <span>→</span>
+</button>
+<p class="form-feedback" id="loanFeedback" aria-live="polite">
+</p>
+</form>
+</section>
+<section class="panel loan-list-panel">
+<div class="panel-heading">
+<div>
+<h2>Barang sedang dipinjam</h2>
+<p id="loanListSubtitle">Pantau barang yang belum kembali</p>
+</div>
+<span class="loan-count-pill" id="loanListCount">0 aktif</span>
+</div>
+<div id="loansList" class="loans-list">
+</div>
+</section>
+</div>
+        </section>
+
+        <section class="slide" id="slide-perawatan" aria-labelledby="perawatanTitle">
+          <div class="page-heading">
+<div>
+<div class="eyebrow">
+<span class="eyebrow-dot">
+</span>JAGA BERSAMA</div>
+<h1 id="perawatanTitle">Perawatan barang</h1>
+<p class="page-intro">Pantau kondisi barang dan perbarui setelah pemeriksaan.</p>
+</div>
+</div>
+          <div class="care-banner">
+<div class="care-symbol">✳</div>
+<div>
+<strong>Periksa barang secara berkala</strong>
+<p>Barang yang kondisinya kurang baik akan muncul di daftar ini. Perbarui kondisinya setelah diperiksa.</p>
+</div>
+</div>
+          <div class="care-grid" id="careGrid">
+</div>
+        </section>
+
+        <footer class="footer">
+<span>RuangKita <span class="footer-dot">·</span> Inventaris kelas <span id="classFooterLabel">Animasi 1</span>
+</span>
+<span>Dibuat untuk ruang belajar yang lebih rapi <span class="footer-heart">♥</span>
+</span>
+</footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="addItemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-card">
+<div class="modal-heading">
+<div>
+<div class="eyebrow">
+<span class="eyebrow-dot">
+</span>INVENTARIS BARU</div>
+<h2 id="modalTitle">Tambah barang</h2>
+</div>
+<button class="modal-close" id="closeModal" aria-label="Tutup">×</button>
+</div>
+<p class="modal-description">Lengkapi detail barang yang ingin dicatat.</p>
+<form id="addItemForm" class="stacked-form">
+<label>Nama barang<input id="newItemName" type="text" placeholder="Contoh: Penghapus papan" required maxlength="60" />
+</label>
+<div class="form-row">
+<label>Kategori<select id="newItemCategory" required>
+<option value="Alat tulis">Alat tulis</option>
+<option value="Elektronik">Elektronik</option>
+<option value="Furnitur">Furnitur</option>
+<option value="Kebersihan">Kebersihan</option>
+<option value="Lainnya">Lainnya</option>
+</select>
+</label>
+<label>Jumlah<input id="newItemQuantity" type="number" min="1" value="1" required />
+</label>
+</div>
+<div class="form-row">
+<label>Lokasi<input id="newItemLocation" type="text" placeholder="Contoh: Lemari kelas" required maxlength="40" />
+</label>
+<label>Kondisi<select id="newItemCondition">
+<option value="Baik">Baik</option>
+<option value="Perlu dicek">Perlu dicek</option>
+<option value="Perlu perbaikan">Perlu perbaikan</option>
+</select>
+</label>
+</div>
+<div class="modal-actions">
+<button class="button button-quiet" type="button" id="cancelModal">Batal</button>
+<button class="button button-primary" type="submit">Simpan barang <span>→</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+    <div class="modal-backdrop hidden" id="creatorModal" role="dialog" aria-modal="true" aria-labelledby="creatorModalTitle">
+      <div class="modal-card creator-card">
+        <div class="modal-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span>PROFIL</div>
+            <h2 id="creatorModalTitle">Profil Pembuat</h2>
+          </div>
+          <button class="modal-close" id="closeCreatorModal" type="button" aria-label="Tutup">×</button>
+        </div>
+        <p class="creator-description">Tim pengembang RuangKita.</p>
+        <div class="creator-list">
+          <article class="creator-profile">
+            <a class="creator-photo" href="https://ibb.co.com/Pss1XyMY" aria-label="Foto Viola Nailah S.">
+              <img class="creator-preview" src="https://i.ibb.co.com/Pss1XyMY/IMG-20261025-191351-866.webp" alt="Foto Viola Nailah S" />
+            </a>
+            <input class="creator-name-input" id="creatorName1" type="text" value="Viola Nailah S." maxlength="50" aria-label="Nama Viola Nailah S." />
+          </article>
+          <article class="creator-profile">
+            <a class="creator-photo" href="https://ibb.co.com/VWjncRp6" aria-label="Foto Khairullah Ijlal K">
+              <img class="creator-preview" src="https://i.ibb.co.com/VWjncRp6/motion-photo-8023725015887095734.jpg" alt="Foto Khairullah Ijlal K" />
+            </a>
+            <input class="creator-name-input" id="creatorName2" type="text" value="Khairullah Ijlal K" maxlength="50" aria-label="Nama Khairulah Ijlal K" />
+          </article>
+          <article class="creator-profile">
+            <a class="creator-photo" href="https://ibb.co.com/Jwdt01gV" aria-label="Foto Nabila Salsabila">
+              <img class="creator-preview" src="https://i.ibb.co.com/jP5fBNsm/20261112-062910.jpg" alt="Foto Nabila Salsabila" />
+            </a>
+            <input class="creator-name-input" id="creatorName3" type="text" value="Diva Ariestya S" maxlength="50" aria-label="Nama Nabila Salsabila" />
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+</div>
+    <script src="script.js">
+</script>
+  </body>
+</html>
